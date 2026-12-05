@@ -59,7 +59,7 @@ variable "kafka_machine_type" {
 variable "core_machine_type" {
   type        = string
   description = "Core VM. Changing mid-race is forbidden."
-  default     = "c4d-highcpu-4"
+  default     = "c4d-standard-2"
 
   validation {
     condition     = startswith(var.core_machine_type, "c4d-")

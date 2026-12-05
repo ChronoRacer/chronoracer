@@ -8,6 +8,12 @@ variable "region" {
   default = "europe-west1"
 }
 
+variable "artifact_registry_location" {
+  type        = string
+  description = "Artifact Registry repository location. This is separate from the regional GCP services."
+  default     = "europe"
+}
+
 variable "zone" {
   type        = string
   description = "Compute zone for race VMs (GCE internal DNS uses this). Must be in var.region."
@@ -32,26 +38,6 @@ variable "kafka_fqdn" {
     condition     = endswith(var.kafka_fqdn, ".") && endswith(var.kafka_fqdn, var.dns_zone_dns_name)
     error_message = "kafka_fqdn must be a hostname in dns_zone_dns_name (both with trailing dots)."
   }
-}
-
-variable "relay_image" {
-  type        = string
-  description = "Relay Cloud Run image (Artifact Registry). Publish before full apply: docs/operator-control-plane-images.md"
-}
-
-variable "controller_image" {
-  type        = string
-  description = "Controller image Cloud Build runs. Publish with Relay before the first race (same runbook)."
-}
-
-variable "dashboard_image" {
-  type        = string
-  description = "Dashboard (Grafana) Cloud Run image. Publish before full apply: docs/operator-control-plane-images.md"
-}
-
-variable "telemetry_image" {
-  type        = string
-  description = "Telemetry Cloud Run image. Race stack pulls it. Publish before the first race: docs/operator-control-plane-images.md"
 }
 
 variable "iap_ssh_members" {

@@ -48,8 +48,7 @@ Cloud Build have generous free tier limits). Race Telemetry intentionally keeps 
 Not free: Cloud DNS, Artifact Registry, GCS buckets. Race VMs are paid and sized to be reliable. Direct VPC Egress is
 used by Relay and race Telemetry; Dashboard has no race-VPC route.
 
-Region: all GCP resources in `europe-west1` (Compute zone `europe-west1-b`). Do not split regions. Why:
-[ADR - Region](adr-region.md).
+GCP locations: [ADR - Region](adr-region.md).
 
 ### Topology
 

@@ -54,7 +54,7 @@ resource "google_project_iam_member" "controller_sa_viewer" {
 
 resource "google_artifact_registry_repository_iam_member" "controller_reader" {
   project    = var.project_id
-  location   = var.region
+  location   = var.artifact_registry_location
   repository = google_artifact_registry_repository.chronoracer.name
   role       = "roles/artifactregistry.reader"
   member     = "serviceAccount:${google_service_account.controller.email}"
@@ -63,7 +63,7 @@ resource "google_artifact_registry_repository_iam_member" "controller_reader" {
 # Control-plane image publish via `gcloud builds submit` (legacy + Cloud Build agent).
 resource "google_artifact_registry_repository_iam_member" "cloudbuild_push" {
   project    = var.project_id
-  location   = var.region
+  location   = var.artifact_registry_location
   repository = google_artifact_registry_repository.chronoracer.name
   role       = "roles/artifactregistry.writer"
   member     = "serviceAccount:${data.google_project.this.number}@cloudbuild.gserviceaccount.com"
@@ -71,7 +71,7 @@ resource "google_artifact_registry_repository_iam_member" "cloudbuild_push" {
 
 resource "google_artifact_registry_repository_iam_member" "cloudbuild_agent_push" {
   project    = var.project_id
-  location   = var.region
+  location   = var.artifact_registry_location
   repository = google_artifact_registry_repository.chronoracer.name
   role       = "roles/artifactregistry.writer"
   member     = local.cloudbuild_agent
@@ -346,7 +346,7 @@ resource "google_pubsub_topic_iam_member" "core_export_done" {
 
 resource "google_artifact_registry_repository_iam_member" "relay_reader" {
   project    = var.project_id
-  location   = var.region
+  location   = var.artifact_registry_location
   repository = google_artifact_registry_repository.chronoracer.name
   role       = "roles/artifactregistry.reader"
   member     = "serviceAccount:${google_service_account.relay.email}"
@@ -361,7 +361,7 @@ resource "google_secret_manager_secret_iam_member" "relay_config" {
 
 resource "google_artifact_registry_repository_iam_member" "dashboard_reader" {
   project    = var.project_id
-  location   = var.region
+  location   = var.artifact_registry_location
   repository = google_artifact_registry_repository.chronoracer.name
   role       = "roles/artifactregistry.reader"
   member     = "serviceAccount:${google_service_account.dashboard.email}"
@@ -383,7 +383,7 @@ resource "google_secret_manager_secret_iam_member" "car_okta_oauth" {
 
 resource "google_artifact_registry_repository_iam_member" "telemetry_reader" {
   project    = var.project_id
-  location   = var.region
+  location   = var.artifact_registry_location
   repository = google_artifact_registry_repository.chronoracer.name
   role       = "roles/artifactregistry.reader"
   member     = "serviceAccount:${google_service_account.telemetry.email}"
@@ -470,7 +470,7 @@ resource "google_compute_subnetwork_iam_member" "controller_telemetry_direct_vpc
 
 resource "google_artifact_registry_repository_iam_member" "run_agent_reader" {
   project    = var.project_id
-  location   = var.region
+  location   = var.artifact_registry_location
   repository = google_artifact_registry_repository.chronoracer.name
   role       = "roles/artifactregistry.reader"
   member     = local.run_agent
@@ -478,7 +478,7 @@ resource "google_artifact_registry_repository_iam_member" "run_agent_reader" {
 
 resource "google_artifact_registry_repository_iam_member" "cloudbuild_agent_reader" {
   project    = var.project_id
-  location   = var.region
+  location   = var.artifact_registry_location
   repository = google_artifact_registry_repository.chronoracer.name
   role       = "roles/artifactregistry.reader"
   member     = local.cloudbuild_agent

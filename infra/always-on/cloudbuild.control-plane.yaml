@@ -2,10 +2,10 @@
 # Local wrapper: ./infra/always-on/publish-control-plane-images.sh --remote
 #
 # substitutions: _TAG (required from the wrapper). PROJECT_ID is built-in.
-# _REGION / _REPO / image names must match always-on region + names.json.
+# _AR_LOCATION / _REPO / image names must match always-on Terraform + names.json.
 
 substitutions:
-  _REGION: europe-west1
+  _AR_LOCATION: europe
   _REPO: chronoracer
   _RELAY_IMAGE: relay
   _CONTROLLER_IMAGE: controller
@@ -24,7 +24,7 @@ steps:
       - build
       - --platform=linux/amd64
       - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_CONTROLLER_IMAGE}:${_TAG}
+      - ${_AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_CONTROLLER_IMAGE}:${_TAG}
       - -f
       - controller/Dockerfile
       - .
@@ -33,7 +33,7 @@ steps:
       - build
       - --platform=linux/amd64
       - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_RELAY_IMAGE}:${_TAG}
+      - ${_AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_RELAY_IMAGE}:${_TAG}
       - -f
       - relay/Dockerfile
       - relay
@@ -42,7 +42,7 @@ steps:
       - build
       - --platform=linux/amd64
       - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_DASHBOARD_IMAGE}:${_TAG}
+      - ${_AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_DASHBOARD_IMAGE}:${_TAG}
       - -f
       - dashboard/Dockerfile
       - dashboard
@@ -51,13 +51,13 @@ steps:
       - build
       - --platform=linux/amd64
       - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_TELEMETRY_IMAGE}:${_TAG}
+      - ${_AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_TELEMETRY_IMAGE}:${_TAG}
       - -f
       - telemetry/Dockerfile
       - .
 
 images:
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_CONTROLLER_IMAGE}:${_TAG}
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_RELAY_IMAGE}:${_TAG}
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_DASHBOARD_IMAGE}:${_TAG}
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_TELEMETRY_IMAGE}:${_TAG}
+  - ${_AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_CONTROLLER_IMAGE}:${_TAG}
+  - ${_AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_RELAY_IMAGE}:${_TAG}
+  - ${_AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_DASHBOARD_IMAGE}:${_TAG}
+  - ${_AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_TELEMETRY_IMAGE}:${_TAG}

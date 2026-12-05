@@ -9,6 +9,11 @@ locals {
   cloud_build_topic  = local.platform.cloud_build_topic
 
   kafka_private_bootstrap = "${local.names.kafka_vm}.${var.zone}.c.${var.project_id}.internal:${local.kafka_private_port}"
+  image_registry         = "${var.artifact_registry_location}-docker.pkg.dev/${var.project_id}/${local.names.ar_repo}"
+  relay_image            = "${local.image_registry}/relay:latest"
+  controller_image       = "${local.image_registry}/controller:latest"
+  dashboard_image        = "${local.image_registry}/dashboard:latest"
+  telemetry_image        = "${local.image_registry}/telemetry:latest"
   kafka_hostname          = trimsuffix(var.kafka_fqdn, ".")
   dns_zone_hostname       = trimsuffix(var.dns_zone_dns_name, ".")
   relay_hostname          = "relay.${local.dns_zone_hostname}"

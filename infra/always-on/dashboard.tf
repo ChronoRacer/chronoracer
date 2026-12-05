@@ -21,7 +21,7 @@ resource "google_cloud_run_v2_service" "dashboard" {
     max_instance_request_concurrency = 20
 
     containers {
-      image = var.dashboard_image
+      image = local.dashboard_image
 
       ports {
         container_port = local.platform.dashboard_container_port

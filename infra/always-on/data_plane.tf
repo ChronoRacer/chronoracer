@@ -81,7 +81,7 @@ resource "google_firestore_database" "default" {
 
 resource "google_artifact_registry_repository" "chronoracer" {
   project                = var.project_id
-  location               = var.region
+  location               = var.artifact_registry_location
   repository_id          = local.names.ar_repo
   format                 = "DOCKER"
   description            = "Controller, Relay, Dashboard, and Telemetry images. Not Compute VM families."

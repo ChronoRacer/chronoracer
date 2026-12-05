@@ -18,3 +18,5 @@ crash.log
 /infra/packer/build/core*
 /load-test/runs/
 /scratch/
+/infra/bootstrap/terraform.tfstate
+/infra/bootstrap/terraform.tfstate.backup

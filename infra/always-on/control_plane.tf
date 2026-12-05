@@ -86,7 +86,7 @@ resource "google_cloud_run_v2_service" "relay" {
     }
 
     containers {
-      image = var.relay_image
+      image = local.relay_image
 
       ports {
         container_port = 8080
@@ -213,7 +213,7 @@ resource "google_cloudbuild_trigger" "race_controller" {
     }
 
     step {
-      name = var.controller_image
+      name = local.controller_image
       env = [
         "RACE_ID=$_RACE_ID",
         "ACTION=$_ACTION",
@@ -222,7 +222,7 @@ resource "google_cloudbuild_trigger" "race_controller" {
         "REGION=${var.region}",
         "KAFKA_FQDN=${var.kafka_fqdn}",
         "ZONE=${var.zone}",
-        "TELEMETRY_IMAGE=${var.telemetry_image}",
+        "TELEMETRY_IMAGE=${local.telemetry_image}",
       ]
     }
   }

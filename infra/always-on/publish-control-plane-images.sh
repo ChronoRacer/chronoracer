@@ -14,6 +14,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 NAMES_JSON="${REPO_ROOT}/infra/contract/names.json"
 TFVARS="${SCRIPT_DIR}/terraform.tfvars"
 REGION="europe-west1"
+AR_LOCATION="europe"
 REMOTE=0
 IMAGES="all"
 NO_PUSH=0
@@ -64,6 +65,8 @@ fi
 if [[ -f "${TFVARS}" ]]; then
   TF_REGION="$(sed -n 's/^[[:space:]]*region[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "${TFVARS}" | head -1)"
   [[ -n "${TF_REGION}" ]] && REGION="${TF_REGION}"
+  TF_AR_LOCATION="$(sed -n 's/^[[:space:]]*artifact_registry_location[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "${TFVARS}" | head -1)"
+  [[ -n "${TF_AR_LOCATION}" ]] && AR_LOCATION="${TF_AR_LOCATION}"
 fi
 if [[ -z "${PROJECT_ID}" ]]; then
   PROJECT_ID="$(gcloud config get-value project 2>/dev/null)"
@@ -74,10 +77,10 @@ fi
 }
 
 TAG="${CONTROL_PLANE_IMAGE_TAG:-latest}"
-RELAY_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${RELAY_NAME}:${TAG}"
-CONTROLLER_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${CONTROLLER_NAME}:${TAG}"
-DASHBOARD_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${DASHBOARD_NAME}:${TAG}"
-TELEMETRY_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${TELEMETRY_NAME}:${TAG}"
+RELAY_URI="${AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${RELAY_NAME}:${TAG}"
+CONTROLLER_URI="${AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${CONTROLLER_NAME}:${TAG}"
+DASHBOARD_URI="${AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${DASHBOARD_NAME}:${TAG}"
+TELEMETRY_URI="${AR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${TELEMETRY_NAME}:${TAG}"
 
 ensure_registry() {
   if [[ "${CHECK_TF}" -eq 0 ]]; then
@@ -88,7 +91,7 @@ ensure_registry() {
     echo "No tfvars" >&2
     exit 1
   }
-  echo "Ensuring Artifact Registry ${AR_REPO} in ${PROJECT_ID} (${REGION})"
+  echo "Ensuring Artifact Registry ${AR_REPO} in ${PROJECT_ID} (${AR_LOCATION})"
   local targets=(
     -target=google_artifact_registry_repository.chronoracer
   )
@@ -110,7 +113,7 @@ push_docker() {
   need docker
   if [[ "${NO_PUSH}" -eq 0 ]]; then
     echo "Ensuring registry exists"
-    gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+    gcloud auth configure-docker "${AR_LOCATION}-docker.pkg.dev" --quiet
     ensure_registry
   fi
   if [[ "${IMAGES}" == "all" || "${IMAGES}" == "controller" ]]; then
@@ -166,7 +169,7 @@ push_remote() {
     --project="${PROJECT_ID}" \
     --region="${REGION}" \
     --config="${SCRIPT_DIR}/cloudbuild.control-plane.yaml" \
-    --substitutions="_TAG=${TAG},_REGION=${REGION},_REPO=${AR_REPO},_RELAY_IMAGE=${RELAY_NAME},_CONTROLLER_IMAGE=${CONTROLLER_NAME},_DASHBOARD_IMAGE=${DASHBOARD_NAME},_TELEMETRY_IMAGE=${TELEMETRY_NAME}"
+    --substitutions="_TAG=${TAG},_AR_LOCATION=${AR_LOCATION},_REPO=${AR_REPO},_RELAY_IMAGE=${RELAY_NAME},_CONTROLLER_IMAGE=${CONTROLLER_NAME},_DASHBOARD_IMAGE=${DASHBOARD_NAME},_TELEMETRY_IMAGE=${TELEMETRY_NAME}"
 }
 
 if [[ "${REMOTE}" -eq 1 ]]; then
