@@ -1,6 +1,6 @@
 variable "project_id" {
   type        = string
-  description = "GCP project that owns gs://chronoracer-state."
+  description = "GCP project that owns the Terraform state bucket."
 }
 
 variable "region" {

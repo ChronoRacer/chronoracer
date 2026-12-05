@@ -16,7 +16,7 @@ Upload **before** the full always-on apply that creates the Cloud Run service. C
 with no version does not start.
 
 ```bash
-PROJECT_ID="chronoracer"
+PROJECT_ID="chronoracer-prod"
 SECRET="<dashboard oauth secret name from names.json>"
 
 gcloud secrets versions add "${SECRET}" \

@@ -9,5 +9,5 @@ datasources:
     editable: false
     jsonData:
       authenticationType: gce
-      defaultProject: chronoracer
+      defaultProject: chronoracer-prod
       universeDomain: googleapis.com

@@ -9,6 +9,7 @@ from google.cloud import storage
 from loguru import logger
 from pydantic import BaseModel
 from analysis.shared.config import load_config
+from analysis.shared.artifacts import ARTIFACTS_BUCKET
 from analysis.shared.contract import NewAlertJSON, SensorValue
 from analysis.shared.gcs_retry import retry_gcs_call
 
@@ -43,7 +44,7 @@ TIME_CACHE_NS = 3 * 1_000_000_000
 
 
 def load_rules_from_gcs(client: storage.Client) -> dict[str, RuleObj]:
-    bucket = client.bucket("chronoracer-artifacts")
+    bucket = client.bucket(ARTIFACTS_BUCKET)
     rules: dict[str, RuleObj] = {}
     for blob in client.list_blobs(bucket, prefix=RULES_PREFIX):
         if not blob.name.endswith(".json"):
@@ -55,13 +56,13 @@ def load_rules_from_gcs(client: storage.Client) -> dict[str, RuleObj]:
             sensors=set(RulesEngine._get_mandatory_sensors(rule_json)),
         )
     if not rules:
-        raise RuntimeError(f"No rule JSON objects under gs://chronoracer-artifacts/{RULES_PREFIX}")
+        raise RuntimeError(f"No rule JSON objects under gs://{ARTIFACTS_BUCKET}/{RULES_PREFIX}")
     return rules
 
 
 def load_rules_with_retry(client_factory=storage.Client, sleep=time.sleep) -> dict[str, RuleObj]:
     rules = retry_gcs_call(
-        lambda: load_rules_from_gcs(client_factory("chronoracer")),
+        lambda: load_rules_from_gcs(client_factory()),
         what="load rules from GCS",
         sleep=sleep,
     )

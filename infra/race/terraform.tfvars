@@ -1,4 +1,4 @@
-project_id  = "chronoracer"
+project_id  = "chronoracer-prod"
 race_id     = "placeholder"
 kafka_fqdn  = "ingest.chronoracer.live."
 ingest_open = true

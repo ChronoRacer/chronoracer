@@ -1,6 +1,6 @@
-project_id                 = "chronoracer"
+project_id                 = "chronoracer-prod"
 region                     = "europe-west1"
-artifact_registry_location = "europe"
+artifact_registry_location = "europe-west1"
 zone                       = "europe-west1-b"
 dns_zone_dns_name          = "chronoracer.live."
 kafka_fqdn                 = "ingest.chronoracer.live."

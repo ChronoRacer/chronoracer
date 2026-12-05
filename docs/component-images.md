@@ -58,15 +58,14 @@ export PKR_VAR_project_id="$(gcloud config get-value project)"
 # Build and download Core binary on a native CPU builder (release ID = core/version.txt)
 ./infra/packer/build-core-binary.sh <release-id>
 
-# Publish the Core VM release (Core binary from ./build/core-<release-id>, InfluxDB plugins)
+# Publish the Core VM release (Core binary from ./build/core-<release-id>)
 ./infra/packer/publish-core-payload.sh <release-id>
 
 # Publish the Analysis VM release (module code)
 ./infra/packer/publish-analysis-payload.sh <release-id>
 ```
 
-Version pins: [`infra/packer/versions.pkr.hcl`](../infra/packer/versions.pkr.hcl). Apply always-on once so bucket
-`chronoracer-artifacts` exists before the first payload publish. Publish a payload before the first race that fetches
+Version pins: [`infra/packer/versions.pkr.hcl`](../infra/packer/versions.pkr.hcl). Apply always-on once so the [artifacts bucket](component-gcs_buckets.md#artifacts-bucket) exists before the first payload publish. Publish a payload before the first race that fetches
 it; a missing `core/current.json` or `analysis/current.json` fails that VM's boot closed.
 
 Always-on IAM for Core and Analysis to read artifacts: [Terraform](component-terraform.md).

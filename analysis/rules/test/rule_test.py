@@ -29,8 +29,8 @@ from loguru import logger
 from pydantic import ValidationError
 
 from analysis.rules.rules import GoRulesSchema, RulesEngine
+from analysis.shared.artifacts import ARTIFACTS_BUCKET
 
-BUCKET = "chronoracer-artifacts"
 RULES_PREFIX = "analysis/rules/"
 SENSORS_BLOB = "analysis/sensors.json"
 SENSOR_CONFIG_BLOB = "analysis/sensor_config.json"
@@ -65,15 +65,15 @@ def download(destination: Path) -> tuple[Path, Path, Path]:
 
     rules_dir = destination / "rules"
     rules_dir.mkdir(parents=True, exist_ok=True)
-    client = storage.Client("chronoracer")
-    bucket = client.bucket(BUCKET)
+    client = storage.Client()
+    bucket = client.bucket(ARTIFACTS_BUCKET)
     count = 0
     for blob in client.list_blobs(bucket, prefix=RULES_PREFIX):
         if blob.name.endswith(".json"):
             blob.download_to_filename(str(rules_dir / blob.name.split("/")[-1]))
             count += 1
     if count == 0:
-        raise FileNotFoundError(f"No rules in gs://{BUCKET}/{RULES_PREFIX}")
+        raise FileNotFoundError(f"No rules in gs://{ARTIFACTS_BUCKET}/{RULES_PREFIX}")
     sensors_path = destination / "sensors.json"
     bucket.blob(SENSORS_BLOB).download_to_filename(str(sensors_path))
     sensor_config_path = destination / "sensor_config.json"

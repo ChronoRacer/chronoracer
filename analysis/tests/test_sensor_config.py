@@ -5,6 +5,7 @@ from analysis.rules.build_config import (
     prompt_mapping,
     sensor_config_is_populated,
 )
+from analysis.shared.artifacts import ARTIFACTS_BUCKET
 from analysis.shared.sensor_map import (
     invert_map,
     load_physical_to_business_with_retry,
@@ -39,7 +40,7 @@ class FakeClient:
         self._blob = blob
 
     def bucket(self, name):
-        assert name == "chronoracer-artifacts"
+        assert name == ARTIFACTS_BUCKET
         return FakeBucket(self._blob)
 
 

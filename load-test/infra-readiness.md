@@ -6,11 +6,11 @@
 
 | Item | Value |
 |------|--------|
-| State bucket | `gs://chronoracer-state` |
+| State bucket | `gs://chronoracer-state-prod` |
 | State prefix | `race` → object `race/default.tfstate` (not per-`race_id`) |
 | Workspace | default only (`race/default.tfstate`; docs: no workspace per race) |
 | Required apply vars | `project_id`, `region`, `zone`, `race_id`, `kafka_fqdn` (trailing dot), `ingest_open`, **`telemetry_image`** (no default) |
-| `telemetry_image` | `europe-west1-docker.pkg.dev/chronoracer/chronoracer/telemetry:latest` (match always-on / publish script) |
+| `telemetry_image` | `europe-west1-docker.pkg.dev/chronoracer-prod/chronoracer/telemetry:latest` (match always-on / publish script) |
 | `terraform.tfvars` | Sets `project_id`, `kafka_fqdn`, `ingest_open=true`, placeholder `race_id` — override `race_id` + pass `telemetry_image` on CLI |
 
 ## Targeted apply / destroy (no Analysis VM)
@@ -26,7 +26,7 @@ cd infra/race
 terraform apply -input=false -auto-approve -lock-timeout=5m \
   -var-file=terraform.tfvars \
   -var 'race_id=<RACE_ID>' \
-  -var 'telemetry_image=europe-west1-docker.pkg.dev/chronoracer/chronoracer/telemetry:latest' \
+  -var 'telemetry_image=europe-west1-docker.pkg.dev/chronoracer-prod/chronoracer/telemetry:latest' \
   -target=google_compute_instance.kafka \
   -target=google_compute_instance.core \
   -target='google_compute_firewall.kafka_public[0]' \
@@ -41,7 +41,7 @@ terraform apply -input=false -auto-approve -lock-timeout=5m \
 terraform destroy -input=false -auto-approve -lock-timeout=5m \
   -var-file=terraform.tfvars \
   -var 'race_id=<RACE_ID>' \
-  -var 'telemetry_image=europe-west1-docker.pkg.dev/chronoracer/chronoracer/telemetry:latest' \
+  -var 'telemetry_image=europe-west1-docker.pkg.dev/chronoracer-prod/chronoracer/telemetry:latest' \
   -var 'ingest_open=true' \
   -target=google_compute_instance.kafka \
   -target=google_compute_instance.core \
@@ -58,7 +58,7 @@ terraform destroy -input=false -auto-approve -lock-timeout=5m \
 Order for a manual load test:
 
 1. **Choose `<RACE_ID>`** (1–12 chars, `[a-z0-9_-]`, matches Terraform validation).
-2. **Upload Core operator YAML** — required for boot (`render-config.sh` `gcloud storage cat` the metadata URI). Example: `load-test/load-testing-core-config.yaml` → `gs://chronoracer-race/<RACE_ID>/core-config.yaml` (controller `apply` HEAD-check; Terraform does not).
+2. **Upload Core operator YAML** — required for boot (`render-config.sh` `gcloud storage cat` the metadata URI). Example: `load-test/load-testing-core-config.yaml` → `gs://chronoracer-race-prod/<RACE_ID>/core-config.yaml` (controller `apply` HEAD-check; Terraform does not).
 3. **Core binary** — boot pulls the published payload via `core/current.json`. Verify the deployed release against the current source before testing; follow [payload publishing](../core/startup/README.md) if the pointer is stale. Do not use the historical `0.1.4-load` release as the current baseline.
 4. **`terraform init` + targeted apply** (commands above). Expect state lock on `race/default.tfstate` (5m timeout; no force-unlock).
 5. **Wait for boot** — Kafka: TLS from Secret Manager, topics (`event` at Kafka boot; `data`/`control`/`heartbeat`/`dlq` from Core). Core: Influx token secret, payload fetch, merged config. No manual Kafka OAuth/ACL setup (OAuth validator in broker config; clients use Auth0 per `platform.json`).

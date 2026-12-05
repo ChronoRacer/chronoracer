@@ -5,7 +5,7 @@ publish: [Compute images](component-images.md).
 
 ## Race bucket
 
-- Name: chronoracer-race
+- Name: chronoracer-race-prod
 - Lifespan: always-on
 - Written to: during race
 - Writers: Relay, Core
@@ -36,7 +36,7 @@ name is the Redpanda template: [`export.gcs.yaml`](../core/redpanda/export.gcs.y
 
 ## State bucket
 
-- Name: chronoracer-state
+- Name: chronoracer-state-prod
 - Lifespan: always-on
 - Written to: whenever Terraform runs
 - Writers: Cloud Build controller, Operators
@@ -55,16 +55,16 @@ Structure (Terraform GCS backend layout):
 
 ## Artifacts bucket
 
-- Name: chronoracer-artifacts
+- Name: chronoracer-artifacts-prod
 - Lifespan: always-on
 - Written to: when an operator publishes a Core or Analysis payload (Packer publish scripts)
 - Writers: Operators (user credentials). Not Core. Not Analysis. Not Relay. Not the controller.
 - Read from: Core VM boot (`core/current.json` and the pointed immutable release only in practice); Analysis VM boot
-  (`analysis/current.json` and the pointed release) and Analysis processes (rules, `sensors.json`, prediction models)
+  (`analysis/current.json` and the pointed release) and Analysis processes (rules, sensor mapping, prediction models)
 - Readers: Core SA and Analysis SA (`roles/storage.objectViewer` on the whole bucket)
 - Storage class: `STANDARD`
 - Access: private. No secrets. Not race data.
-- Purpose: floating Core binary + InfluxDB plugins and Analysis module code, so neither image family rebuilds on every
+- Purpose: floating Core binary and Analysis module code, so neither image family rebuilds on every
   code change
 
 Structure:
@@ -73,8 +73,6 @@ Structure:
 /core/current.json
 /core/releases/{release}
       |--- core (binary)
-      |--- /influxdb-plugins
-            |--- export_database.py
 /analysis/sensors.json
 /analysis/sensor_needed.json
 /analysis/sensor_config.json
@@ -86,10 +84,12 @@ Structure:
             |--- /shared, /data_stream, /rules, /predictions
 ```
 
+The rule-validation CLI also accepts `analysis/sensors.json` from this bucket or a local sensor file.
+
 `sensor_needed.json` lists business keys Analysis requires. `sensor_config.json` maps those keys to car physical `sensor_id`s and is built by the Analysis `build_config` CLI. Runtime ingest remaps physical ids to business keys once; see [Analysis](component-analysis.md#runtime-and-inputs).
 
 Each publish script uploads a complete release first, then replaces its `current.json` as its final operation. The VM
 reads the pointer once during boot and fetches the payload from that immutable release. Old releases are retained;
 the image family retention policy is separate and is owned by [Compute images](component-images.md).
 
-Do not put this payload on `chronoracer-race` (Core YAML IAM stays `endsWith("/core-config.yaml")`).
+Do not put this payload on `chronoracer-race-prod` (Core YAML IAM stays `endsWith("/core-config.yaml")`).

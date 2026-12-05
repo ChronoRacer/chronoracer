@@ -10,7 +10,7 @@ Terraform: **1.16.0 or newer** (`required_version = ">= 1.16.0"` on all three ro
 
 ## Backends
 
-State bucket `chronoracer-state` (always-on). Bootstrap exception: that bucket is created once outside both states.
+[State bucket](component-gcs_buckets.md#state-bucket) (always-on). Bootstrap exception: that bucket is created once outside both states.
 
 Terraform GCS backend stores workspace state as `{prefix}/default.tfstate`.
 

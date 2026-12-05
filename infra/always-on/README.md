@@ -2,7 +2,7 @@
 
 Operator apply. What this stack creates, IAM, and residuals: [Terraform](../../docs/component-terraform.md).
 
-Requires `gs://chronoracer-state` from [../bootstrap](../bootstrap). Relay, controller, Dashboard, and Telemetry images
+Requires the state bucket from [../bootstrap](../bootstrap). Relay, controller, Dashboard, and Telemetry images
 before the stack that consumes them: [Container images](../../docs/operator-control-plane-images.md). VM
 families: [Compute images](../../docs/component-images.md). Secret payloads:
 [Kafka TLS](../../docs/operator-domain-and-tls.md), [Influx token](../../docs/operator-influx-token.md),

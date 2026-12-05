@@ -26,17 +26,13 @@ domain mapping, or operator-managed certificate.
 Google requires the domain to be **verified on this GCP project** before the mapping resource applies, but after NS are
 delegated from Porkbun to Cloud DNS. One Search Console flow (includes adding a TXT record in Cloud DNS zone).
 
-The CNAME propagation will take a rather long time (might even be hours). Check with this:
+Cloud Run provisions managed certificates after it observes the public CNAMEs. When each domain mapping reports
+`CertificateProvisioned=True` and `Ready=True`, check HTTPS and the application responses.
 
 ```bash
-curl -I https://relay.chronoracer.live/health
+curl -fsS https://relay.chronoracer.live/openapi.json | jq -e '.info.title == "ChronoRacer Relay"'
+curl -fsS https://dashboard.chronoracer.live/api/health | jq -e '.database == "ok"'
 ```
-
-| Propagation stage | Output                                                                                    |
-|-------------------|-------------------------------------------------------------------------------------------|
-| 1                 | `curl: (35) TLS connect error: error:0A000126:SSL routines::unexpected eof while reading` |
-| 2                 | `HTTP/1.1 302 Found`                                                                      |
-| 3                 | `200 OK`                                                                                  |
 
 ## Kafka TLS certificate
 
@@ -46,7 +42,7 @@ Run these commands from a workstation authenticated to GCP as an operator with D
 Existing infrastructure:
 
 ```bash
-PROJECT_ID="chronoracer"
+PROJECT_ID="chronoracer-prod"
 ZONE="chronoracer"
 HOSTNAME="ingest.chronoracer.live"
 SECRET="chronoracer-kafka-tls"

@@ -34,7 +34,7 @@ Do not commit either file. Upload the token without a trailing newline.
 ## Upload and verify
 
 ```bash
-PROJECT_ID="chronoracer"
+PROJECT_ID="chronoracer-prod"
 SECRET="<influx token secret name from names.json>"
 
 gcloud secrets versions add "${SECRET}" \
