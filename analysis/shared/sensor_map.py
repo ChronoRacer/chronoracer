@@ -4,21 +4,21 @@ from __future__ import annotations
 
 import orjson
 from google.cloud import storage
+from analysis.shared.artifacts import ARTIFACTS_BUCKET
 from loguru import logger
 
 from analysis.shared.gcs_retry import retry_gcs_call
 
-BUCKET_NAME = "chronoracer-artifacts"
 SENSOR_CONFIG_BLOB = "analysis/sensor_config.json"
 
 
 def load_sensor_config(client: storage.Client | None = None) -> dict[str, str]:
     """Return BUSINESS_KEY -> physical_id from GCS."""
-    storage_client = client or storage.Client("chronoracer")
-    bucket = storage_client.bucket(BUCKET_NAME)
+    storage_client = client or storage.Client()
+    bucket = storage_client.bucket(ARTIFACTS_BUCKET)
     blob = bucket.blob(SENSOR_CONFIG_BLOB)
     if not blob.exists():
-        raise FileNotFoundError(f"gs://{BUCKET_NAME}/{SENSOR_CONFIG_BLOB} does not exist")
+        raise FileNotFoundError(f"gs://{ARTIFACTS_BUCKET}/{SENSOR_CONFIG_BLOB} does not exist")
     data = orjson.loads(blob.download_as_text())
     if not isinstance(data, dict) or not data:
         raise ValueError(f"{SENSOR_CONFIG_BLOB} must be a non-empty object")
@@ -63,6 +63,6 @@ def load_physical_to_business_with_retry(
     kwargs = {} if sleep is None else {"sleep": sleep}
     return retry_gcs_call(
         lambda: load_physical_to_business(client),
-        what=f"load gs://{BUCKET_NAME}/{SENSOR_CONFIG_BLOB}",
+        what=f"load gs://{ARTIFACTS_BUCKET}/{SENSOR_CONFIG_BLOB}",
         **kwargs,
     )

@@ -13,8 +13,8 @@ more expensive or split region ([ADR - Dashboard and live telemetry](adr-dashboa
 
 ## Decision
 
-Put regional GCP resources in `europe-west1` (Belgium). Artifact Registry uses the `europe` multi-region (can be migrated to `europe-west1`). Compute zone
-default: `europe-west1-b`, maybe `europe-west1-c` if stockouts happen often for C4 and N4. Do not split regional
+Put regional GCP resources in `europe-west1` (Belgium). This includes Artifact Registry (although it can be configured to be elsewhere).
+Compute zone default: `europe-west1-b`, maybe `europe-west1-c` if stockouts happen often for C4 and N4. Do not split regional
 services across regions.
 
 Terraform defaults (`var.region` / `var.zone` on bootstrap, always-on, race, and Packer) are the implementation. Current
@@ -25,8 +25,8 @@ value for operators: [docs README](README.md).
 1. Cloud Run domain mappings are available there. Relay and the Dashboard get `relay.chronoracer.live` and
    `dashboard.chronoracer.live` from always-on Terraform ([Terraform](component-terraform.md)). `europe-west3` cannot do
    that.
-2. Cloud Build, Cloud Run, Firestore, Secret Manager replicas, GCS, and race VMs share `europe-west1`. Artifact Registry
-   uses the `europe` multi-region. Compute image storage follows the Packer builder zone.
+2. Cloud Build, Cloud Run, Firestore, Secret Manager replicas, GCS, Artifact Registry, and race VMs share `europe-west1`.
+   Compute image storage follows the Packer builder zone.
 3. Cost is lower than Frankfurt for the paid SKUs this project uses (VMs, Artifact Registry, GCS, Cloud DNS is global
    and unchanged).
 4. Proximity to Poland/Germany was the only argument for Frankfurt. It does not buy a property this system needs. If

@@ -613,12 +613,12 @@
       "spec": {
         "current": {
           "selected": true,
-          "text": "chronoracer",
-          "value": "chronoracer"
+          "text": "chronoracer-prod",
+          "value": "chronoracer-prod"
         },
         "hide": "hideVariable",
         "name": "project",
-        "query": "chronoracer",
+        "query": "chronoracer-prod",
         "skipUrlSync": true
       }
     }

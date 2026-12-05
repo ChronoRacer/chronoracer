@@ -5,7 +5,7 @@
 # _AR_LOCATION / _REPO / image names must match always-on Terraform + names.json.
 
 substitutions:
-  _AR_LOCATION: europe
+  _AR_LOCATION: europe-west1
   _REPO: chronoracer
   _RELAY_IMAGE: relay
   _CONTROLLER_IMAGE: controller

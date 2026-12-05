@@ -2,6 +2,7 @@ import json
 from types import SimpleNamespace
 
 import analysis.rules.rules as rules_module
+from analysis.shared.artifacts import ARTIFACTS_BUCKET
 
 
 def test_get_mandatory_sensors_reads_rule_input_schema():
@@ -82,7 +83,7 @@ def test_load_rules_with_retry_retries_then_returns(monkeypatch):
     attempts = {"n": 0}
     sleeps = []
 
-    def fake_factory(_project):
+    def fake_factory():
         return object()
 
     def fake_load(_client):
@@ -125,7 +126,7 @@ def test_load_rules_from_gcs_ignores_non_json_and_builds_sensor_index():
 
     class Client:
         def bucket(self, name):
-            assert name == "chronoracer-artifacts"
+            assert name == ARTIFACTS_BUCKET
             return "bucket"
 
         def list_blobs(self, bucket, prefix):

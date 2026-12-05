@@ -14,7 +14,7 @@ terraform {
 
   backend "gcs" {
     # Must match infra/contract/names.json state_bucket. Backend blocks cannot use variables.
-    bucket = "chronoracer-state"
+    bucket = "chronoracer-state-prod"
     prefix = "race"
   }
 }

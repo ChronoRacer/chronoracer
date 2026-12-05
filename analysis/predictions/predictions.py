@@ -10,6 +10,7 @@ import shutil
 from loguru import logger
 from pydantic import BaseModel
 from analysis.shared.config import load_config
+from analysis.shared.artifacts import ARTIFACTS_BUCKET
 from analysis.predictions.predictions_files import (
     BrakeFadePrediction,
     FuelPrediction,
@@ -64,8 +65,8 @@ MISSING_SENSORS_GRACE_SECONDS = 3.0
 
 class PredictionsEngine:
     def __init__(self, config):
-        self.client = storage.Client("chronoracer")
-        self.bucket = self.client.bucket("chronoracer-artifacts")
+        self.client = storage.Client()
+        self.bucket = self.client.bucket(ARTIFACTS_BUCKET)
         self.local_dir: Path = Path(tempfile.mkdtemp(prefix="onnx_"))
         self.predictions: list[PredObj] = [
             PredObj(pred_id="fuel_prediction", is_available=False, pred_class=FuelPrediction()),

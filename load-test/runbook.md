@@ -16,7 +16,7 @@ and both VMs. Current images own VM clock configuration; no test-only NTP/WAL ch
 Upload the baseline **before** raising the stack:
 
 ```bash
-gcloud storage cp load-test/load-testing-core-config.yaml "gs://chronoracer-race/${RACE_ID}/core-config.yaml"
+gcloud storage cp load-test/load-testing-core-config.yaml "gs://chronoracer-race-prod/${RACE_ID}/core-config.yaml"
 ```
 
 Follow [infrastructure readiness](infra-readiness.md#targeted-apply--destroy-no-analysis-vm).

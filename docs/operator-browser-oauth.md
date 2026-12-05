@@ -17,7 +17,7 @@ Upload before creating either Cloud Run revision. Cloud Run injects `latest`; a 
 not start.
 
 ```bash
-PROJECT_ID="chronoracer"
+PROJECT_ID="chronoracer-prod"
 SECRET="<browser oauth secret name from names.json>"
 
 gcloud secrets versions add "${SECRET}" \

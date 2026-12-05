@@ -10,8 +10,8 @@ variable "region" {
 
 variable "artifact_registry_location" {
   type        = string
-  description = "Artifact Registry repository location. This is separate from the regional GCP services."
-  default     = "europe"
+  description = "Artifact Registry repository location."
+  default     = "europe-west1"
 }
 
 variable "zone" {

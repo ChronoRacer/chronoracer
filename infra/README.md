@@ -4,7 +4,7 @@ For documentation see the main document: [Terraform](../docs/component-terraform
 
 | Root                   | Backend prefix | Who                                         |
 |------------------------|----------------|---------------------------------------------|
-| [bootstrap](bootstrap) | local (once)   | Operator. Creates `chronoracer-state` only. |
+| [bootstrap](bootstrap) | local (once)   | Operator. Creates the state bucket. |
 | [always-on](always-on) | `base`         | Operator.                                   |
 | [race](race)           | `race`         | Controller only                             |
 | [packer](packer)       | none           | Operator (Used to build VM images)          |

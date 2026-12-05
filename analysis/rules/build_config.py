@@ -1,8 +1,8 @@
 """Interactive CLI: map business sensor keys to physical car sensor_ids and upload.
 
-Reads ``gs://chronoracer-artifacts/analysis/sensor_needed.json``,
-prompts for each ``RULES_REQUIRED_SENSOR_IDS`` entry, writes
-``gs://chronoracer-artifacts/analysis/sensor_config.json``.
+Reads ``analysis/sensor_needed.json`` from the artifacts bucket in the deployment
+contract, prompts for each ``RULES_REQUIRED_SENSOR_IDS`` entry, and writes
+``analysis/sensor_config.json`` to the same bucket.
 
     python -m analysis.rules.build_config
     python -m analysis.rules.build_config --force
@@ -17,8 +17,8 @@ import sys
 from google.api_core.exceptions import Forbidden, NotFound
 from google.cloud import storage
 from loguru import logger
+from analysis.shared.artifacts import ARTIFACTS_BUCKET
 
-BUCKET_NAME = "chronoracer-artifacts"
 PREFIX = "analysis/"
 SENSOR_NEEDED = "sensor_needed.json"
 SENSOR_CONFIG = "sensor_config.json"
@@ -26,8 +26,8 @@ REQUIRED_KEY = "RULES_REQUIRED_SENSOR_IDS"
 
 
 def connect_to_gcp() -> tuple[storage.Client, storage.Bucket]:
-    client = storage.Client("chronoracer")
-    bucket = client.bucket(BUCKET_NAME)
+    client = storage.Client()
+    bucket = client.bucket(ARTIFACTS_BUCKET)
     return client, bucket
 
 
@@ -81,7 +81,7 @@ def prompt_mapping(logical_ids: list[str]) -> dict[str, str]:
 def upload_sensor_config(blob: storage.Blob, mapping: dict[str, str]) -> None:
     payload = json.dumps(mapping, indent=2, ensure_ascii=False) + "\n"
     blob.upload_from_string(payload, content_type="application/json")
-    logger.info("Uploaded gs://{}/{}", BUCKET_NAME, blob.name)
+    logger.info("Uploaded gs://{}/{}", ARTIFACTS_BUCKET, blob.name)
 
 
 def main() -> None:
@@ -106,14 +106,14 @@ def main() -> None:
             logger.error(
                 "{} already exists at gs://{}/{} — pass --force to overwrite",
                 SENSOR_CONFIG,
-                BUCKET_NAME,
+                ARTIFACTS_BUCKET,
                 config_blob.name,
             )
             sys.exit(1)
 
         needed_blob = bucket.blob(needed_path)
         if not needed_blob.exists():
-            logger.error("{} does not exist at gs://{}/{}", SENSOR_NEEDED, BUCKET_NAME, needed_path)
+            logger.error("{} does not exist at gs://{}/{}", SENSOR_NEEDED, ARTIFACTS_BUCKET, needed_path)
             sys.exit(1)
 
         logical_ids = load_required_sensors(needed_blob)

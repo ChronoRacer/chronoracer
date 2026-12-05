@@ -20,3 +20,6 @@ crash.log
 /scratch/
 /infra/bootstrap/terraform.tfstate
 /infra/bootstrap/terraform.tfstate.backup
+/infra/bootstrap/terraform.prod.tfstate
+/infra/bootstrap/terraform.prod.tfstate.backup
+/infra/bootstrap/.terraform.prod.tfstate.lock.info

@@ -159,3 +159,4 @@ Procedures humans run outside Terraform apply. Code and Terraform do not replace
 | Domain + Kafka TLS cert | [Operator — Domain, Cloud Run verify, Kafka TLS](operator-domain-and-tls.md)              |
 | Influx admin token      | [Operator — Influx admin token](operator-influx-token.md)                                 |
 | Browser Auth0 login     | [Operator — shared browser Auth0 login](operator-browser-oauth.md)                        |
+| Project migration       | [Operator — GCP project migration](operator-project-migration.md)                          |

@@ -1,6 +1,6 @@
 # Bootstrap
 
-Creates `gs://chronoracer-state` only. Not part of `base` or `race` state.
+Creates the [state bucket](../../docs/component-gcs_buckets.md#state-bucket). Not part of `base` or `race` state.
 
 ```bash
 terraform init
