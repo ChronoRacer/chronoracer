@@ -1,0 +1,2 @@
+﻿scope,track,rules_total,rules_passed,rules_failed,decision_rows_covered,decision_rows_total,decision_row_coverage_pct,rule_evaluations,warnings,notes
+production rule decision-table coverage; track-independent,not track-specific,14,14,0,74,74,100.0,6381,5,"Local production rule snapshot with analysis/corolla_channels-2.json bounds. Generated from signal combinations, not Monza telemetry. Warnings: undefined BLACK inputs/branches in 12V_BATTERY_VOLTAGE and INTAKE_AIR_TEMPERATURE; POSSIBLE_WHEEL_LOCKUP does not require its six sensor inputs."

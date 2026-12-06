@@ -1,0 +1,7 @@
+﻿Tor,Co przewiduje model,Liczba porównań,Jednostka,Średnia predykcja,Średnia wartość odniesienia,Średnia różnica (predykcja minus odniesienie),Średni błąd bezwzględny,Błąd RMSE,Błąd punktu odniesienia,Uwagi
+Monza,Temperatura oleju / płyny silnika,87,°C,109.3796814161,109.7906407838,-0.4109593677,0.5676993794,1.1119737328,0.4974556727,Wartość z nominalnej symulacji na Monzy. Średni błąd predykcji jest o 0.070 °C większy niż prostego punktu odniesienia.
+Monza,Temperatura płynu chłodzącego,87,°C,94.1212095282,94.1753248321,-0.054115304,0.195652101,0.2611334466,0.2230006884,Wartość z nominalnej symulacji na Monzy. Średni błąd predykcji jest o 0.027 °C mniejszy niż punktu odniesienia.
+Monza,Paliwo,10,l,36.7597462085,37.209333892,-0.4495876836,0.4505098813,1.4219751961,0.0006690984,Wartość z nominalnej symulacji na Monzy. Średni błąd predykcji jest większy niż punktu odniesienia opartego na poprzednim spalaniu.
+Monza,Czas okrążenia,10,s,121.4201586807,122.05,-0.6298413193,0.9948931363,1.7686045584,0.1,Czas zmierzony w nominalnej symulacji na Monzy. Średni błąd predykcji jest większy niż punktu odniesienia opartego na poprzednim okrążeniu.
+Monza,Zużycie opon (pozostały stan),7,% stanu,97.5649730467,100.0,-2.4350269533,2.4350269533,2.7148070329,0.0,Symulator nominalny utrzymuje opony na 100%; to nie jest niezależny test trafności zużycia opon.
+Monza,Zużycie hamulców (pozostały stan),7,% stanu,99.5123058317,100.0,-0.4876941683,0.4876941683,0.5272070363,0.0,Symulator nominalny utrzymuje hamulce na 100%; to nie jest niezależny test trafności zużycia hamulców.
